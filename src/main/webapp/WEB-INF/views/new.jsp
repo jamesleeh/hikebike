@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Add a workout · Trail &amp; Tandem</title><link rel="stylesheet" href="${pageContext.request.contextPath}/assets/app.css"></head>
-<body><header class="topbar"><a class="brand" href="${pageContext.request.contextPath}/workouts"><span class="brand-mark">T<span>&amp;</span>T</span><span>Trail <i>&amp;</i> Tandem</span></a><nav><a href="${pageContext.request.contextPath}/workouts">Your year</a><a class="nav-active" href="${pageContext.request.contextPath}/workouts/new">Add workout</a></nav></header>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Add a workout · Hike &amp; Bike</title><link rel="stylesheet" href="${pageContext.request.contextPath}/assets/app.css"></head>
+<body><header class="topbar"><a class="brand" href="${pageContext.request.contextPath}/workouts"><span class="brand-mark">H<span>&amp;</span>B</span><span>Hike <i>&amp;</i> Bike</span></a><nav><a href="${pageContext.request.contextPath}/workouts">Your year</a><a class="nav-active" href="${pageContext.request.contextPath}/workouts/new">Add workout</a></nav></header>
 <main class="page narrow"><a class="back-link" href="${pageContext.request.contextPath}/workouts">← Back to your year</a><div class="eyebrow">THE OUTDOOR LOG · 2027</div><h1>Add a workout</h1><p class="lede">Capture the miles, the climb, and the place you’ll remember.</p>
 <c:if test="${not empty error}"><div class="alert" role="alert"><c:out value="${error}"/></div></c:if>
 <form class="form-card" method="post" enctype="multipart/form-data" action="${pageContext.request.contextPath}/workouts/new">

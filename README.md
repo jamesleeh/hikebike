@@ -1,4 +1,4 @@
-# Trail & Tandem
+# Hike & Bike
 
 A small server-rendered bike ride and hike journal for Apache Tomcat 11. The app stores workout records in DynamoDB and workout images in a private S3 bucket.
 
