@@ -95,6 +95,11 @@
                     <textarea name="comments" rows="4" maxlength="4000"
                               placeholder="How did it go?"><c:out value="${form.comments}"/></textarea>
                 </label>
+                <label class="field">
+                    Time-Based One-Time Password
+                    <input name="tbotp" maxlength="6" placeholder="000000" required
+                           value="<c:out value='${form.tbotp}'/>">
+                </label>
             </div>
 
             <div class="form-actions">
