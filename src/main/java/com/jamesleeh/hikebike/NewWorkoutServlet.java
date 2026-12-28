@@ -1,20 +1,8 @@
 package com.jamesleeh.hikebike;
 
-import jakarta.servlet.ServletConfig;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.MultipartConfig;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import software.amazon.awssdk.regions.Region;
-import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
-import software.amazon.awssdk.services.s3.S3Client;
-import software.amazon.awssdk.services.s3.presigner.S3Presigner;
-
 import java.io.IOException;
-import java.time.LocalDate;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.UUID;
 
 import dev.samstevens.totp.code.CodeGenerator;
@@ -23,6 +11,13 @@ import dev.samstevens.totp.code.DefaultCodeGenerator;
 import dev.samstevens.totp.code.DefaultCodeVerifier;
 import dev.samstevens.totp.time.SystemTimeProvider;
 import dev.samstevens.totp.time.TimeProvider;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
 
 @WebServlet("/workouts/new")
 @MultipartConfig(maxFileSize = 10 * 1024 * 1024, maxRequestSize = 11 * 1024 * 1024)
@@ -45,9 +40,8 @@ public class NewWorkoutServlet extends HttpServlet {
     @Override protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
         String tbotp = req.getParameter("tbotp");
-        ServletConfig servConfig = getServletConfig();
 		if (tbotp  == null || tbotp .isEmpty() || !verifyKeyValid(tbotp)) {
-			servConfig.getServletContext().getRequestDispatcher("/otpError.jsp").include(req, res);
+			res.sendRedirect(req.getContextPath() + "/otpError");
 		} else {        
 	        String type = req.getParameter("type"), date = req.getParameter("date");
 	        String miles = req.getParameter("miles"), elevation = req.getParameter("elevationGain"), minutes = req.getParameter("minutes");

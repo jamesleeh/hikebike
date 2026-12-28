@@ -1,1 +1,10 @@
-/target/
+.project
+.classpath
+.settings/
+.metadata/
+
+target/
+bin/
+*.class
+
+.DS_Store
